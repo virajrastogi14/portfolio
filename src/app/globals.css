@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand palette */
+  --color-ink: #14171C;
+  --color-paper: #FAFAF8;
+  --color-steel: #3D4A5C;
+  --color-hairline: #D8D8D4;
+  --color-accent: #B8860B;
+  --color-accent-soft: rgba(184, 134, 11, 0.08);
+
+  /* shadcn/DisplayCards compat aliases */
+  --color-background: #FAFAF8;
+  --color-muted: #EAEAE5;
+  --color-border: #D8D8D4;
+  --color-muted-foreground: #3D4A5C;
+
+  /* Typography */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
+  --font-mono: var(--font-plex-mono);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Focus ring — accent color for all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Animations                                                           */
+/* ------------------------------------------------------------------ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero load animations — staggered by data-delay attribute set in JSX */
+.hero-item {
+  opacity: 0;
+  animation: fade-up 0.5s ease forwards;
+}
+
+/* Scroll-triggered reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Timeline vertical line grow-in */
+.timeline-track {
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 1s ease;
+}
+
+.timeline-track.in-view {
+  transform: scaleY(1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Prefers-reduced-motion override                                      */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-item,
+  .reveal,
+  .timeline-track {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
